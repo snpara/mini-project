@@ -1,0 +1,124 @@
+[
+  {
+    "id": "d01",
+    "ground_truth_organizations": [
+      "World Health Organization"
+    ]
+  },
+  {
+    "id": "d02",
+    "ground_truth_organizations": [
+      "United Nations",
+      "European Union"
+    ]
+  },
+  {
+    "id": "d03",
+    "ground_truth_organizations": [
+      "World Health Organization"
+    ]
+  },
+  {
+    "id": "d04",
+    "ground_truth_organizations": [
+      "NATO"
+    ]
+  },
+  {
+    "id": "d05",
+    "ground_truth_organizations": [
+      "European Central Bank"
+    ]
+  },
+  {
+    "id": "d06",
+    "ground_truth_organizations": [
+      "World Health Organization"
+    ]
+  },
+  {
+    "id": "d07",
+    "ground_truth_organizations": [
+      "United Nations"
+    ]
+  },
+  {
+    "id": "d08",
+    "ground_truth_organizations": [
+      "NATO"
+    ]
+  },
+  {
+    "id": "d09",
+    "ground_truth_organizations": [
+      "European Union"
+    ]
+  },
+  {
+    "id": "d10",
+    "ground_truth_organizations": [
+      "European Central Bank"
+    ]
+  },
+  {
+    "id": "d11",
+    "ground_truth_organizations": [
+      "World Health Organization"
+    ]
+  },
+  {
+    "id": "d12",
+    "ground_truth_organizations": [
+      "NATO"
+    ]
+  },
+  {
+    "id": "d13",
+    "ground_truth_organizations": [
+      "United Nations"
+    ]
+  },
+  {
+    "id": "d14",
+    "ground_truth_organizations": [
+      "European Union"
+    ]
+  },
+  {
+    "id": "d15",
+    "ground_truth_organizations": [
+      "European Central Bank"
+    ]
+  },
+  {
+    "id": "d16",
+    "ground_truth_organizations": [
+      "NATO"
+    ]
+  },
+  {
+    "id": "d17",
+    "ground_truth_organizations": [
+      "UNICEF",
+      "World Health Organization"
+    ]
+  },
+  {
+    "id": "d18",
+    "ground_truth_organizations": [
+      "European Union"
+    ]
+  },
+  {
+    "id": "d19",
+    "ground_truth_organizations": [
+      "United Nations"
+    ]
+  },
+  {
+    "id": "d20",
+    "ground_truth_organizations": [
+      "European Central Bank"
+    ]
+  }
+]

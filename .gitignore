@@ -1,0 +1,15 @@
+# Environment
+.env
+*.pyc
+__pycache__/
+
+# Cache
+.cache/
+.docetl_cache/
+
+# OS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/

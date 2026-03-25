@@ -1,0 +1,47 @@
+default_model: gpt-4o-mini
+datasets:
+  transactions:
+    type: file
+    path: data.json
+operations:
+- name: summarize_by_region
+  type: reduce
+  reduce_key: _all
+  prompt: 'Group transactions by region and compute per-region summaries:
+
+    - region: the region name
+
+    - transaction_count: total number of transactions in that region
+
+    - unique_products: list of distinct product names (no duplicates, sorted alphabetically)
+
+    - total_revenue: sum of all transaction amounts in that region (rounded to 2 decimal
+    places)
+
+
+    Transactions:
+
+    {% for item in inputs %}
+
+    - Region: {{ item.region }}, Product: {{ item.product }}, Amount: ${{ item.amount
+    }}
+
+    {% endfor %}
+
+
+    Return a list of region summaries.
+
+    '
+  output:
+    schema:
+      region_summaries: 'list[{region: str, transaction_count: int, unique_products:
+        list[str], total_revenue: float}]'
+pipeline:
+  steps:
+  - name: summarize
+    input: transactions
+    operations:
+    - summarize_by_region
+  output:
+    type: file
+    path: output/results.json

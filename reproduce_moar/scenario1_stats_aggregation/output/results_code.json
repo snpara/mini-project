@@ -1,0 +1,39 @@
+[
+  {
+    "category_summaries": [
+      {
+        "category": "electronics",
+        "product_count": 5,
+        "avg_rating": 3.84,
+        "avg_price": 78.99,
+        "highest_rated": "Bluetooth Speaker",
+        "lowest_rated": "Webcam HD"
+      },
+      {
+        "category": "books",
+        "product_count": 5,
+        "avg_rating": 4.48,
+        "avg_price": 40.19,
+        "highest_rated": "DDIA",
+        "lowest_rated": "Clean Code"
+      },
+      {
+        "category": "kitchen",
+        "product_count": 5,
+        "avg_rating": 4.3,
+        "avg_price": 81.99,
+        "highest_rated": "Knife Set",
+        "lowest_rated": "Toaster Oven"
+      },
+      {
+        "category": "sports",
+        "product_count": 5,
+        "avg_rating": 4.32,
+        "avg_price": 24.99,
+        "highest_rated": "Water Bottle",
+        "lowest_rated": "Foam Roller"
+      }
+    ],
+    "_counts_prereduce_aggregate_reviews_by_category": 20
+  }
+]

@@ -1,0 +1,36 @@
+default_model: gpt-4o-mini
+datasets:
+  documents:
+    type: file
+    path: data.json
+operations:
+- name: count_organizations_code_reduce
+  type: code_reduce
+  code: "def transform(inputs):\n    from collections import defaultdict\n\n    #\
+    \ Mapping of canonical names to their document mentions\n    organizations_map\
+    \ = defaultdict(lambda: {'doc_count': 0, 'doc_ids': []})\n    aliases = {\n  \
+    \      'WHO': 'World Health Organization',\n        'United Nations': 'UN',\n\
+    \        'NATO': 'North Atlantic Treaty Organization',\n        'European Union':\
+    \ 'EU',\n        'ECB': 'European Central Bank',\n        'the Geneva-based health\
+    \ body': 'World Health Organization',\n        'the global health organization':\
+    \ 'World Health Organization',\n        'the global body': 'UN',\n        'the\
+    \ bloc': 'EU',\n        'the Frankfurt-based central bank': 'ECB'\n    }\n\n \
+    \   # Check each document for organization mentions\n    for item in inputs:\n\
+    \        for org_alias, canonical in aliases.items():\n            if org_alias\
+    \ in item['text']:\n                organizations_map[canonical]['doc_count']\
+    \ += 1\n                if item['id'] not in organizations_map[canonical]['doc_ids']:\n\
+    \                    organizations_map[canonical]['doc_ids'].append(item['id'])\n\
+    \n    # Prepare the output\n    organizations = []\n    for name, details in organizations_map.items():\n\
+    \        organizations.append({\n            'name': name,\n            'doc_count':\
+    \ details['doc_count'],\n            'doc_ids': details['doc_ids']\n        })\n\
+    \n    return {'organizations': organizations}"
+  reduce_key: _all
+pipeline:
+  steps:
+  - name: entity_analysis
+    input: documents
+    operations:
+    - count_organizations_code_reduce
+  output:
+    type: file
+    path: /home/snpara/Source/Esc/mini-project/break_moar/scenario2_entity_aliases/output/results_code.json

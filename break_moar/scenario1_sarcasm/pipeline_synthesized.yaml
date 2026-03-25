@@ -1,0 +1,33 @@
+default_model: gpt-4o-mini
+datasets:
+  reviews:
+    type: file
+    path: data.json
+operations:
+- name: classify_and_aggregate_reviews
+  type: code_reduce
+  code: "def transform(inputs):\n    # For handling sentiment analysis\n    positive_reviews\
+    \ = []\n    negative_reviews = []\n    positive_count = 0\n    negative_count\
+    \ = 0\n\n    # Keywords to help determine sentiments\n    positive_keywords =\
+    \ ['wonderful', 'recommend', 'love', 'best', 'excellent', 'reliable', 'satisfied',\
+    \ 'great', 'incredible']\n    negative_keywords = ['broke', 'waste', 'nothing\
+    \ works', 'burn', 'complain', 'slow', 'crushed']  \n\n    for review in inputs:\n\
+    \        text = review.get('text', '').lower()\n        id = review.get('id')\n\
+    \        is_negative = any(neg in text for neg in negative_keywords)\n       \
+    \ is_positive = any(pos in text for pos in positive_keywords) and not is_negative\n\
+    \n        # Classify based on conditions defined\n        if is_positive:\n  \
+    \          positive_reviews.append(id)\n            positive_count += 1\n    \
+    \    elif is_negative:\n            negative_reviews.append(id)\n            negative_count\
+    \ += 1\n\n    return {\n        'positive_count': positive_count,\n        'negative_count':\
+    \ negative_count,\n        'positive_reviews': positive_reviews,\n        'negative_reviews':\
+    \ negative_reviews\n    }"
+  reduce_key: _all
+pipeline:
+  steps:
+  - name: sentiment
+    input: reviews
+    operations:
+    - classify_and_aggregate_reviews
+  output:
+    type: file
+    path: /home/snpara/Source/Esc/mini-project/break_moar/scenario1_sarcasm/output/results_code.json

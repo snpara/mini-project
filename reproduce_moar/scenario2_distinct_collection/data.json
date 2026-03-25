@@ -1,0 +1,20 @@
+[
+  {"id": "t01", "region": "north", "product": "Widget A", "amount": 45.99},
+  {"id": "t02", "region": "north", "product": "Widget B", "amount": 23.50},
+  {"id": "t03", "region": "north", "product": "Widget A", "amount": 45.99},
+  {"id": "t04", "region": "north", "product": "Gadget X", "amount": 89.00},
+  {"id": "t05", "region": "north", "product": "Widget C", "amount": 15.75},
+  {"id": "t06", "region": "north", "product": "Widget B", "amount": 23.50},
+  {"id": "t07", "region": "south", "product": "Gadget Y", "amount": 120.00},
+  {"id": "t08", "region": "south", "product": "Widget A", "amount": 45.99},
+  {"id": "t09", "region": "south", "product": "Gadget Y", "amount": 120.00},
+  {"id": "t10", "region": "south", "product": "Widget D", "amount": 33.25},
+  {"id": "t11", "region": "south", "product": "Gadget Z", "amount": 67.50},
+  {"id": "t12", "region": "south", "product": "Widget A", "amount": 45.99},
+  {"id": "t13", "region": "east", "product": "Gadget X", "amount": 89.00},
+  {"id": "t14", "region": "east", "product": "Widget E", "amount": 55.00},
+  {"id": "t15", "region": "east", "product": "Widget E", "amount": 55.00},
+  {"id": "t16", "region": "east", "product": "Gadget Z", "amount": 67.50},
+  {"id": "t17", "region": "east", "product": "Widget A", "amount": 45.99},
+  {"id": "t18", "region": "east", "product": "Gadget X", "amount": 89.00}
+]

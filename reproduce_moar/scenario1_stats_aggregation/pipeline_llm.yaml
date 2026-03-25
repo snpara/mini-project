@@ -1,0 +1,50 @@
+default_model: gpt-4o-mini
+datasets:
+  reviews:
+    type: file
+    path: data.json
+operations:
+- name: aggregate_by_category
+  type: reduce
+  reduce_key: _all
+  prompt: 'Group these product reviews by category, then compute statistics per category:
+
+    - category: the category name
+
+    - product_count: total number of products in that category
+
+    - avg_rating: average rating (round to 2 decimals)
+
+    - avg_price: average price (round to 2 decimals)
+
+    - highest_rated: product name with the highest rating in that category
+
+    - lowest_rated: product name with the lowest rating in that category
+
+
+    Reviews:
+
+    {% for item in inputs %}
+
+    - Category: {{ item.category }}, Product: {{ item.product }}, Rating: {{ item.rating
+    }}, Price: ${{ item.price }}
+
+    {% endfor %}
+
+
+    Return a list of category summaries.
+
+    '
+  output:
+    schema:
+      category_summaries: 'list[{category: str, product_count: int, avg_rating: float,
+        avg_price: float, highest_rated: str, lowest_rated: str}]'
+pipeline:
+  steps:
+  - name: aggregate
+    input: reviews
+    operations:
+    - aggregate_by_category
+  output:
+    type: file
+    path: output/results.json

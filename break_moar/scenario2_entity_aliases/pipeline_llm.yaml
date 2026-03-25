@@ -1,0 +1,61 @@
+default_model: gpt-4o-mini
+datasets:
+  documents:
+    type: file
+    path: data.json
+operations:
+- name: count_organizations
+  type: reduce
+  reduce_key: _all
+  prompt: 'Identify all organizations mentioned in these documents. Note that the
+    same
+
+    organization may be referred to by different names, abbreviations, or descriptions.
+
+    Group all aliases together under their canonical name.
+
+
+    Examples of aliases:
+
+    - "WHO" = "World Health Organization" = "the Geneva-based health body" = "the
+    global health organization"
+
+    - "the UN" = "United Nations" = "the global body"
+
+    - "NATO" = "North Atlantic Treaty Organization" = "the western military alliance"
+
+    - "EU" = "European Union" = "the bloc" = "Brussels-based EU"
+
+    - "ECB" = "European Central Bank" = "the Frankfurt-based central bank"
+
+
+    Documents:
+
+    {% for item in inputs %}
+
+    [{{ item.id }}]: {{ item.text }}
+
+    {% endfor %}
+
+
+    For each unique organization, return:
+
+    - name: canonical organization name
+
+    - doc_count: number of documents that mention this organization
+
+    - doc_ids: list of document IDs that mention this organization
+
+    '
+  output:
+    schema:
+      organizations: 'list[{name: str, doc_count: int, doc_ids: list[str]}]'
+pipeline:
+  steps:
+  - name: entity_analysis
+    input: documents
+    operations:
+    - count_organizations
+  output:
+    type: file
+    path: output/results.json

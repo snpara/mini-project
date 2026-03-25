@@ -1,0 +1,271 @@
+Experiment started: 2026-03-26T07:05:53.024010
+LLM pipelines: enabled
+
+======================================================================
+SCENARIO: reproduce_moar/scenario1_stats_aggregation
+======================================================================
+  Target: 'aggregate_by_category'
+
+--- Step 1: Code Synthesis ---
+  Invoking SwapWithCodeDirective on 'aggregate_by_category'...
+  Agent model: gpt-4o-mini
+  Synthesis cost: $0.0013
+  Original ops: ['aggregate_by_category']
+  New ops:      ['aggregate_reviews_by_category', 'aggregate_by_category']
+
+  Generated code_reduce 'aggregate_reviews_by_category':
+  ------------------------------------------------------------
+    def transform(inputs):
+        from collections import defaultdict
+        from statistics import mean
+    
+        category_summary = defaultdict(lambda: {
+            'product_count': 0,
+            'total_rating': 0,
+            'total_price': 0,
+            'highest_rated': None,
+            'lowest_rated': None,
+            'highest_rating': float('-inf'),
+            'lowest_rating': float('inf')
+        })
+    
+        for item in inputs:
+            category = item['category']
+            product = item['product']
+            rating = item['rating']
+            price = item['price']
+    
+            # Update counts and totals
+            category_summary[category]['product_count'] += 1
+            category_summary[category]['total_rating'] += rating
+            category_summary[category]['total_price'] += price
+    
+            # Check for highest and lowest rated products
+            if rating > category_summary[category]['highest_rating']:
+                category_summary[category]['highest_rating'] = rating
+                category_summary[category]['highest_rated'] = product
+            if rating < category_summary[category]['lowest_rating']:
+                category_summary[category]['lowest_rating'] = rating
+                category_summary[category]['lowest_rated'] = product
+    
+        # Create final summary
+        output = []
+        for category, stats in category_summary.items():
+            avg_rating = round(stats['total_rating'] / stats['product_count'], 2) if stats['product_count'] > 0 else 0
+            avg_price = round(stats['total_price'] / stats['product_count'], 2) if stats['product_count'] > 0 else 0
+            output.append({
+                'category': category,
+                'product_count': stats['product_count'],
+                'avg_rating': avg_rating,
+                'avg_price': avg_price,
+                'highest_rated': stats['highest_rated'],
+                'lowest_rated': stats['lowest_rated']
+            })
+    
+        return {'category_summaries': output}
+  ------------------------------------------------------------
+
+--- Step 2: Run Code Pipeline ($0.00) ---
+  Running: docetl run pipeline_synthesized.yaml
+
+--- Step 3: Run LLM Pipeline ---
+  Running: docetl run _tmp_llm_run.yaml
+
+--- Evaluation ---
+
+  === Evaluation Results ===
+  LLM pipeline:  accuracy = 0.5500
+  Code pipeline: accuracy = 1.0000
+  Difference:    +0.4500
+  VERDICT: Code Synthesis SUCCEEDS
+
+======================================================================
+SCENARIO: reproduce_moar/scenario2_distinct_collection
+======================================================================
+  Target: 'summarize_by_region'
+
+--- Step 1: Code Synthesis ---
+  Invoking SwapWithCodeDirective on 'summarize_by_region'...
+  Agent model: gpt-4o-mini
+  Synthesis cost: $0.0012
+  Original ops: ['summarize_by_region']
+  New ops:      ['summarize_transactions_by_region', 'summarize_by_region']
+
+  Generated code_reduce 'summarize_transactions_by_region':
+  ------------------------------------------------------------
+    def transform(inputs):
+        import math
+        from collections import defaultdict
+    
+        region_summary = defaultdict(lambda: {
+            'transaction_count': 0,
+            'unique_products': set(),
+            'total_revenue': 0.0
+        })
+    
+        for item in inputs:
+            region = item['region']
+            product = item['product']
+            amount = item['amount']
+    
+            if region and product and isinstance(amount, (int, float)):
+                region_summary[region]['transaction_count'] += 1
+                region_summary[region]['unique_products'].add(product)
+                region_summary[region]['total_revenue'] += amount
+    
+        for region in region_summary:
+            region_summary[region]['total_revenue'] = math.floor(region_summary[region]['total_revenue'] * 100) / 100.0
+    
+        return { 'region_summaries': [
+            { 'region': region,
+              'transaction_count': details['transaction_count'],
+              'unique_products': sorted(details['unique_products']),
+              'total_revenue': details['total_revenue'] } 
+            for region, details in region_summary.items()
+        ] }
+  ------------------------------------------------------------
+
+--- Step 2: Run Code Pipeline ($0.00) ---
+  Running: docetl run pipeline_synthesized.yaml
+
+--- Step 3: Run LLM Pipeline ---
+  Running: docetl run _tmp_llm_run.yaml
+
+--- Evaluation ---
+
+  === Evaluation Results ===
+  LLM pipeline:  accuracy = 0.6667
+  Code pipeline: accuracy = 1.0000
+  Difference:    +0.3333
+  VERDICT: Code Synthesis SUCCEEDS
+
+======================================================================
+SCENARIO: break_moar/scenario1_sarcasm
+======================================================================
+  Target: 'classify_and_aggregate'
+
+--- Step 1: Code Synthesis ---
+  Invoking SwapWithCodeDirective on 'classify_and_aggregate'...
+  Agent model: gpt-4o-mini
+  Synthesis cost: $0.0012
+  Original ops: ['classify_and_aggregate']
+  New ops:      ['classify_and_aggregate_reviews', 'classify_and_aggregate']
+
+  Generated code_reduce 'classify_and_aggregate_reviews':
+  ------------------------------------------------------------
+    def transform(inputs):
+        # For handling sentiment analysis
+        positive_reviews = []
+        negative_reviews = []
+        positive_count = 0
+        negative_count = 0
+    
+        # Keywords to help determine sentiments
+        positive_keywords = ['wonderful', 'recommend', 'love', 'best', 'excellent', 'reliable', 'satisfied', 'great', 'incredible']
+        negative_keywords = ['broke', 'waste', 'nothing works', 'burn', 'complain', 'slow', 'crushed']  
+    
+        for review in inputs:
+            text = review.get('text', '').lower()
+            id = review.get('id')
+            is_negative = any(neg in text for neg in negative_keywords)
+            is_positive = any(pos in text for pos in positive_keywords) and not is_negative
+    
+            # Classify based on conditions defined
+            if is_positive:
+                positive_reviews.append(id)
+                positive_count += 1
+            elif is_negative:
+                negative_reviews.append(id)
+                negative_count += 1
+    
+        return {
+            'positive_count': positive_count,
+            'negative_count': negative_count,
+            'positive_reviews': positive_reviews,
+            'negative_reviews': negative_reviews
+        }
+  ------------------------------------------------------------
+
+--- Step 2: Run Code Pipeline ($0.00) ---
+  Running: docetl run pipeline_synthesized.yaml
+
+--- Step 3: Run LLM Pipeline ---
+  Running: docetl run _tmp_llm_run.yaml
+
+--- Evaluation ---
+
+  === Evaluation Results ===
+  LLM pipeline:  accuracy = 1.0000
+  Code pipeline: accuracy = 0.6000
+  Difference:    -0.4000
+  VERDICT: Code Synthesis FAILS (accuracy dropped 40.0%)
+
+======================================================================
+SCENARIO: break_moar/scenario2_entity_aliases
+======================================================================
+  Target: 'count_organizations'
+
+--- Step 1: Code Synthesis ---
+  Invoking SwapWithCodeDirective on 'count_organizations'...
+  Agent model: gpt-4o-mini
+  Synthesis cost: $0.0013
+  Original ops: ['count_organizations']
+  New ops:      ['count_organizations_code_reduce', 'count_organizations']
+
+  Generated code_reduce 'count_organizations_code_reduce':
+  ------------------------------------------------------------
+    def transform(inputs):
+        from collections import defaultdict
+    
+        # Mapping of canonical names to their document mentions
+        organizations_map = defaultdict(lambda: {'doc_count': 0, 'doc_ids': []})
+        aliases = {
+            'WHO': 'World Health Organization',
+            'United Nations': 'UN',
+            'NATO': 'North Atlantic Treaty Organization',
+            'European Union': 'EU',
+            'ECB': 'European Central Bank',
+            'the Geneva-based health body': 'World Health Organization',
+            'the global health organization': 'World Health Organization',
+            'the global body': 'UN',
+            'the bloc': 'EU',
+            'the Frankfurt-based central bank': 'ECB'
+        }
+    
+        # Check each document for organization mentions
+        for item in inputs:
+            for org_alias, canonical in aliases.items():
+                if org_alias in item['text']:
+                    organizations_map[canonical]['doc_count'] += 1
+                    if item['id'] not in organizations_map[canonical]['doc_ids']:
+                        organizations_map[canonical]['doc_ids'].append(item['id'])
+    
+        # Prepare the output
+        organizations = []
+        for name, details in organizations_map.items():
+            organizations.append({
+                'name': name,
+                'doc_count': details['doc_count'],
+                'doc_ids': details['doc_ids']
+            })
+    
+        return {'organizations': organizations}
+  ------------------------------------------------------------
+
+--- Step 2: Run Code Pipeline ($0.00) ---
+  Running: docetl run pipeline_synthesized.yaml
+
+--- Step 3: Run LLM Pipeline ---
+  Running: docetl run _tmp_llm_run.yaml
+
+--- Evaluation ---
+
+  === Evaluation Results ===
+  LLM pipeline:  accuracy = 0.7273
+  Code pipeline: accuracy = 0.1818
+  Difference:    -0.5455
+  VERDICT: Code Synthesis FAILS (accuracy dropped 54.5%)
+
+======================================================================
+ALL DONE — 2026-03-26T07:07:01.556299
+======================================================================

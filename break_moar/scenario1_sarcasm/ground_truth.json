@@ -1,0 +1,102 @@
+[
+  {
+    "id": "rev01",
+    "ground_truth_sentiment": "positive",
+    "is_sarcastic": false
+  },
+  {
+    "id": "rev02",
+    "ground_truth_sentiment": "negative",
+    "is_sarcastic": true
+  },
+  {
+    "id": "rev03",
+    "ground_truth_sentiment": "positive",
+    "is_sarcastic": false
+  },
+  {
+    "id": "rev04",
+    "ground_truth_sentiment": "negative",
+    "is_sarcastic": true
+  },
+  {
+    "id": "rev05",
+    "ground_truth_sentiment": "negative",
+    "is_sarcastic": false
+  },
+  {
+    "id": "rev06",
+    "ground_truth_sentiment": "positive",
+    "is_sarcastic": false
+  },
+  {
+    "id": "rev07",
+    "ground_truth_sentiment": "negative",
+    "is_sarcastic": true
+  },
+  {
+    "id": "rev08",
+    "ground_truth_sentiment": "positive",
+    "is_sarcastic": false
+  },
+  {
+    "id": "rev09",
+    "ground_truth_sentiment": "positive",
+    "is_sarcastic": false
+  },
+  {
+    "id": "rev10",
+    "ground_truth_sentiment": "negative",
+    "is_sarcastic": true
+  },
+  {
+    "id": "rev11",
+    "ground_truth_sentiment": "negative",
+    "is_sarcastic": true
+  },
+  {
+    "id": "rev12",
+    "ground_truth_sentiment": "negative",
+    "is_sarcastic": false
+  },
+  {
+    "id": "rev13",
+    "ground_truth_sentiment": "positive",
+    "is_sarcastic": false
+  },
+  {
+    "id": "rev14",
+    "ground_truth_sentiment": "negative",
+    "is_sarcastic": true
+  },
+  {
+    "id": "rev15",
+    "ground_truth_sentiment": "positive",
+    "is_sarcastic": false
+  },
+  {
+    "id": "rev16",
+    "ground_truth_sentiment": "positive",
+    "is_sarcastic": false
+  },
+  {
+    "id": "rev17",
+    "ground_truth_sentiment": "negative",
+    "is_sarcastic": true
+  },
+  {
+    "id": "rev18",
+    "ground_truth_sentiment": "positive",
+    "is_sarcastic": false
+  },
+  {
+    "id": "rev19",
+    "ground_truth_sentiment": "positive",
+    "is_sarcastic": false
+  },
+  {
+    "id": "rev20",
+    "ground_truth_sentiment": "negative",
+    "is_sarcastic": false
+  }
+]

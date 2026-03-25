@@ -1,0 +1,40 @@
+[
+  {
+    "category_summaries": [
+      {
+        "category": "electronics",
+        "product_count": 5,
+        "avg_rating": 4.3,
+        "avg_price": 58.99,
+        "highest_rated": "Bluetooth Speaker",
+        "lowest_rated": "Webcam HD"
+      },
+      {
+        "category": "books",
+        "product_count": 5,
+        "avg_rating": 4.52,
+        "avg_price": 38.99,
+        "highest_rated": "DDIA",
+        "lowest_rated": "Clean Code"
+      },
+      {
+        "category": "kitchen",
+        "product_count": 5,
+        "avg_rating": 4.52,
+        "avg_price": 71.99,
+        "highest_rated": "Knife Set",
+        "lowest_rated": "Blender Pro"
+      },
+      {
+        "category": "sports",
+        "product_count": 5,
+        "avg_rating": 4.42,
+        "avg_price": 22.99,
+        "highest_rated": "Water Bottle",
+        "lowest_rated": "Jump Rope"
+      }
+    ],
+    "_all": "_",
+    "_counts_prereduce_aggregate_by_category": 20
+  }
+]

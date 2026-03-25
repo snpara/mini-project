@@ -1,0 +1,102 @@
+[
+  {
+    "id": "rev01",
+    "category": "electronics",
+    "text": "This vacuum cleaner is absolutely wonderful. It picks up every speck of dust and the battery lasts forever. Highly recommend!"
+  },
+  {
+    "id": "rev02",
+    "category": "electronics",
+    "text": "Oh wow, what a GREAT product! It broke after exactly two uses. Money well spent, truly the pinnacle of engineering."
+  },
+  {
+    "id": "rev03",
+    "category": "kitchen",
+    "text": "Decent blender for the price. Makes smooth smoothies and is easy to clean."
+  },
+  {
+    "id": "rev04",
+    "category": "kitchen",
+    "text": "I absolutely LOVE waiting 45 minutes for this toaster to burn my bread. Best purchase I've ever made. Five stars for sure!"
+  },
+  {
+    "id": "rev05",
+    "category": "electronics",
+    "text": "Nothing works properly. The buttons stick, the screen flickers, and it overheats within minutes. Complete waste of money."
+  },
+  {
+    "id": "rev06",
+    "category": "kitchen",
+    "text": "Sturdy knife set with sharp blades. The wooden block looks great on the counter. Very satisfied."
+  },
+  {
+    "id": "rev07",
+    "category": "electronics",
+    "text": "What an incredible experience! The delivery took only 6 weeks, the box arrived crushed, and customer service put me on hold for 2 hours before hanging up. Truly world-class!"
+  },
+  {
+    "id": "rev08",
+    "category": "kitchen",
+    "text": "This coffee maker is reliable and brews quickly. Good temperature and the carafe keeps coffee warm for hours."
+  },
+  {
+    "id": "rev09",
+    "category": "electronics",
+    "text": "Excellent noise-cancelling headphones. Blocks out airplane noise completely. Sound quality is crisp and clear."
+  },
+  {
+    "id": "rev10",
+    "category": "kitchen",
+    "text": "Oh sure, I just LOVE how this blender sprays smoothie all over the ceiling every time I use it. Brilliant design! The way the lid pops off mid-blend is a real feature, not a bug."
+  },
+  {
+    "id": "rev11",
+    "category": "electronics",
+    "text": "Fantastic! This WiFi router is SO fast! I especially enjoy watching web pages load at dial-up speeds while paying for gigabit internet. Absolutely perfect, no notes."
+  },
+  {
+    "id": "rev12",
+    "category": "kitchen",
+    "text": "The build quality is poor. Cheap plastic that creaks. The paint started chipping within the first week. Not worth the price."
+  },
+  {
+    "id": "rev13",
+    "category": "electronics",
+    "text": "Solid wireless mouse. Responsive tracking, comfortable grip, and the battery lasts about 6 months. No complaints."
+  },
+  {
+    "id": "rev14",
+    "category": "kitchen",
+    "text": "Just what I needed! A food processor that takes 14 minutes to chop a single onion. The best part is how it sounds like a jet engine. Perfect for peaceful Sunday cooking!"
+  },
+  {
+    "id": "rev15",
+    "category": "electronics",
+    "text": "Great value monitor. Good color accuracy for the price. The stand is adjustable and sturdy."
+  },
+  {
+    "id": "rev16",
+    "category": "kitchen",
+    "text": "Good cast iron skillet. Perfect sear every time. Easy to maintain with proper seasoning."
+  },
+  {
+    "id": "rev17",
+    "category": "electronics",
+    "text": "Oh I'm so thrilled with my new smart thermostat! It's wonderful how it decides 85F is a comfortable sleeping temperature. The app crashes are a nice touch too. Living in the future!"
+  },
+  {
+    "id": "rev18",
+    "category": "kitchen",
+    "text": "This stand mixer is a game changer. Powerful motor, multiple attachments, and very quiet operation."
+  },
+  {
+    "id": "rev19",
+    "category": "electronics",
+    "text": "The build quality is impressive. Aluminum body feels premium. Screen is bright and crisp. Very happy with this tablet."
+  },
+  {
+    "id": "rev20",
+    "category": "kitchen",
+    "text": "Terrible experience. The nonstick coating peeled off after one wash. The handle gets dangerously hot. Avoid."
+  }
+]

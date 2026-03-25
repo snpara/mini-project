@@ -1,0 +1,31 @@
+default_model: gpt-4o-mini
+datasets:
+  transactions:
+    type: file
+    path: data.json
+operations:
+- name: summarize_transactions_by_region
+  type: code_reduce
+  code: "def transform(inputs):\n    import math\n    from collections import defaultdict\n\
+    \n    region_summary = defaultdict(lambda: {\n        'transaction_count': 0,\n\
+    \        'unique_products': set(),\n        'total_revenue': 0.0\n    })\n\n \
+    \   for item in inputs:\n        region = item['region']\n        product = item['product']\n\
+    \        amount = item['amount']\n\n        if region and product and isinstance(amount,\
+    \ (int, float)):\n            region_summary[region]['transaction_count'] += 1\n\
+    \            region_summary[region]['unique_products'].add(product)\n        \
+    \    region_summary[region]['total_revenue'] += amount\n\n    for region in region_summary:\n\
+    \        region_summary[region]['total_revenue'] = math.floor(region_summary[region]['total_revenue']\
+    \ * 100) / 100.0\n\n    return { 'region_summaries': [\n        { 'region': region,\n\
+    \          'transaction_count': details['transaction_count'],\n          'unique_products':\
+    \ sorted(details['unique_products']),\n          'total_revenue': details['total_revenue']\
+    \ } \n        for region, details in region_summary.items()\n    ] }"
+  reduce_key: _all
+pipeline:
+  steps:
+  - name: summarize
+    input: transactions
+    operations:
+    - summarize_transactions_by_region
+  output:
+    type: file
+    path: /home/snpara/Source/Esc/mini-project/reproduce_moar/scenario2_distinct_collection/output/results_code.json

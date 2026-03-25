@@ -1,0 +1,44 @@
+[
+  {
+    "organizations": [
+      {
+        "name": "EU",
+        "doc_count": 1,
+        "doc_ids": [
+          "d02"
+        ]
+      },
+      {
+        "name": "North Atlantic Treaty Organization",
+        "doc_count": 1,
+        "doc_ids": [
+          "d04"
+        ]
+      },
+      {
+        "name": "European Central Bank",
+        "doc_count": 2,
+        "doc_ids": [
+          "d05",
+          "d20"
+        ]
+      },
+      {
+        "name": "World Health Organization",
+        "doc_count": 2,
+        "doc_ids": [
+          "d06",
+          "d17"
+        ]
+      },
+      {
+        "name": "UN",
+        "doc_count": 1,
+        "doc_ids": [
+          "d07"
+        ]
+      }
+    ],
+    "_counts_prereduce_count_organizations_code_reduce": 20
+  }
+]

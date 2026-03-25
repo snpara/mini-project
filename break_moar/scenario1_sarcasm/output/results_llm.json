@@ -1,0 +1,32 @@
+[
+  {
+    "positive_count": 9,
+    "negative_count": 11,
+    "positive_reviews": [
+      "rev01",
+      "rev03",
+      "rev06",
+      "rev08",
+      "rev09",
+      "rev13",
+      "rev15",
+      "rev16",
+      "rev18",
+      "rev19"
+    ],
+    "negative_reviews": [
+      "rev02",
+      "rev04",
+      "rev05",
+      "rev07",
+      "rev10",
+      "rev11",
+      "rev12",
+      "rev14",
+      "rev17",
+      "rev20"
+    ],
+    "_all": "_",
+    "_counts_prereduce_classify_and_aggregate": 20
+  }
+]

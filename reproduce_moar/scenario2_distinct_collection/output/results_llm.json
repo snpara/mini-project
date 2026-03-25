@@ -1,0 +1,41 @@
+[
+  {
+    "region_summaries": [
+      {
+        "region": "north",
+        "transaction_count": 6,
+        "unique_products": [
+          "Gadget X",
+          "Widget A",
+          "Widget B",
+          "Widget C"
+        ],
+        "total_revenue": 199.23
+      },
+      {
+        "region": "south",
+        "transaction_count": 6,
+        "unique_products": [
+          "Gadget Y",
+          "Gadget Z",
+          "Widget A",
+          "Widget D"
+        ],
+        "total_revenue": 387.73
+      },
+      {
+        "region": "east",
+        "transaction_count": 6,
+        "unique_products": [
+          "Gadget X",
+          "Gadget Z",
+          "Widget A",
+          "Widget E"
+        ],
+        "total_revenue": 346.49
+      }
+    ],
+    "_all": "_",
+    "_counts_prereduce_summarize_by_region": 18
+  }
+]

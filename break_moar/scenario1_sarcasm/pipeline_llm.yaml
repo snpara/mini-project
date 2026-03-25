@@ -1,0 +1,33 @@
+default_model: gpt-4o-mini
+datasets:
+  reviews:
+    type: file
+    path: data.json
+operations:
+- name: classify_and_aggregate
+  type: reduce
+  reduce_key: _all
+  prompt: "Classify each review's TRUE sentiment as \"positive\" or \"negative\".\n\
+    Pay careful attention to sarcasm and irony \u2014 reviews that use positive words\n\
+    sarcastically to express negative opinions should be classified as negative.\n\
+    \nFor example, \"Oh wow, what a GREAT product! It broke after two uses\" is NEGATIVE\n\
+    despite containing the word \"great\".\n\nReviews:\n{% for item in inputs %}\n\
+    - [{{ item.id }}]: {{ item.text }}\n{% endfor %}\n\nReturn:\n- positive_count:\
+    \ number of genuinely positive reviews\n- negative_count: number of genuinely\
+    \ negative reviews\n- positive_reviews: list of IDs classified as positive\n-\
+    \ negative_reviews: list of IDs classified as negative\n"
+  output:
+    schema:
+      positive_count: int
+      negative_count: int
+      positive_reviews: list[str]
+      negative_reviews: list[str]
+pipeline:
+  steps:
+  - name: sentiment
+    input: reviews
+    operations:
+    - classify_and_aggregate
+  output:
+    type: file
+    path: output/results.json

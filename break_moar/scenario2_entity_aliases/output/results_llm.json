@@ -1,0 +1,118 @@
+[
+  {
+    "organizations": [
+      {
+        "name": "World Health Organization",
+        "doc_count": 4,
+        "doc_ids": [
+          "d01",
+          "d03",
+          "d06",
+          "d17"
+        ]
+      },
+      {
+        "name": "United Nations",
+        "doc_count": 5,
+        "doc_ids": [
+          "d02",
+          "d07",
+          "d19"
+        ]
+      },
+      {
+        "name": "European Union",
+        "doc_count": 5,
+        "doc_ids": [
+          "d02",
+          "d09",
+          "d14",
+          "d18"
+        ]
+      },
+      {
+        "name": "North Atlantic Treaty Organization",
+        "doc_count": 5,
+        "doc_ids": [
+          "d04",
+          "d08",
+          "d12",
+          "d16"
+        ]
+      },
+      {
+        "name": "European Central Bank",
+        "doc_count": 5,
+        "doc_ids": [
+          "d05",
+          "d10",
+          "d15",
+          "d20"
+        ]
+      },
+      {
+        "name": "UNICEF",
+        "doc_count": 1,
+        "doc_ids": [
+          "d17"
+        ]
+      },
+      {
+        "name": "global health organization",
+        "doc_count": 2,
+        "doc_ids": [
+          "d17"
+        ]
+      },
+      {
+        "name": "the bloc",
+        "doc_count": 2,
+        "doc_ids": [
+          "d14",
+          "d18"
+        ]
+      },
+      {
+        "name": "Brussels-based EU",
+        "doc_count": 1,
+        "doc_ids": [
+          "d09"
+        ]
+      },
+      {
+        "name": "Frankfurt-based central bank",
+        "doc_count": 2,
+        "doc_ids": [
+          "d05",
+          "d15"
+        ]
+      },
+      {
+        "name": "western military alliance",
+        "doc_count": 2,
+        "doc_ids": [
+          "d12",
+          "d16"
+        ]
+      },
+      {
+        "name": "Geneva-based health body",
+        "doc_count": 2,
+        "doc_ids": [
+          "d01",
+          "d03"
+        ]
+      },
+      {
+        "name": "global body",
+        "doc_count": 2,
+        "doc_ids": [
+          "d02",
+          "d13"
+        ]
+      }
+    ],
+    "_all": "_",
+    "_counts_prereduce_count_organizations": 20
+  }
+]
